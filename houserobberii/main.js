@@ -61,7 +61,7 @@ var rob = function(nums) {
 	return Math.max(case1,case2);
 }
 
-nums = [1,2,3];
+nums = [4,11,1,6,2,9,7,9];
 //console.log(Math.max(3,7));
 
 var output = rob(nums);

@@ -1,0 +1,43 @@
+<div class="min-h-screen bg-gray-900 text-white flex flex-col items-center justify-center p-6">
+  <h1 class="text-4xl font-bold mb-6 text-yellow-400 tracking-wide">💰 Robber’s Dilemma</h1>
+
+  <!-- Houses Circle -->
+  <div class="relative w-[400px] h-[400px] mb-10">
+    <div
+      *ngFor="let house of houses; let i = index"
+      (click)="toggleHouse(i)"
+      class="absolute flex flex-col items-center justify-center w-20 h-20 rounded-full cursor-pointer transition-all duration-300 hover:scale-110"
+      [style.transform]="getHousePosition(i)"
+      [ngClass]="{
+        'bg-yellow-600': robbed.includes(i),
+        'bg-red-600': isAdjacentRobbed(i) && robbed.includes(i),
+        'bg-gray-700': !robbed.includes(i),
+        'ring-4 ring-yellow-300': bestPlan.includes(i)
+      }"
+    >
+      <span class="text-xl font-bold">${{ house }}</span>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="flex flex-col items-center gap-4">
+    <div class="text-lg">
+      💸 Total Robbed: <span class="text-green-400 font-semibold">{{ total }}</span>
+    </div>
+
+    <div class="flex gap-4">
+      <button
+        (click)="randomizeHouses()"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-2xl shadow-lg"
+      >
+        🔄 Randomize
+      </button>
+      <button
+        (click)="showBestPlan()"
+        class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-2xl shadow-lg"
+      >
+        💎 See Best Plan
+      </button>
+    </div>
+  </div>
+</div>
